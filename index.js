@@ -3,7 +3,8 @@ const axios = require('axios');
 
 // process.env.変数名 でアクセスできます
 const API_KEY = process.env.OPENWEATHER_API_KEY;
-const CITY = 'Tokyo'; // 好きな都市に変えてみてください
+// 引数があればそれを使い、なければデフォルトで 'Tokyo' にする
+const CITY = process.argv[2] || 'Tokyo';
 const url = `https://api.openweathermap.org/data/2.5/weather?q=${CITY}&appid=${API_KEY}&units=metric&lang=ja`;
 
 async function getWeather() {
