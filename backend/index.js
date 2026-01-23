@@ -3,9 +3,12 @@ const axios = require('axios');
 const express = require('express'); // Expressを導入
 const app = express();
 const port = 3000;
+const cors = require('cors');
 
 const API_KEY = process.env.OPENWEATHER_API_KEY;
 const CITIES = ['Tokyo', 'Osaka', 'Nagoya', 'Fukuoka', 'Sapporo'];
+
+app.use(cors()); // 全てのドメインからのアクセスを許可（学習用）
 
 // お天気データを取得する関数（結果を返すように修正）
 async function getWeatherData(city) {
