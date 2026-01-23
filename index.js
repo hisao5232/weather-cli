@@ -1,48 +1,47 @@
 require('dotenv').config();
 const axios = require('axios');
-const chalk = require('chalk'); // 色付けライブラリ
+const express = require('express'); // Expressを導入
+const app = express();
+const port = 3000;
 
 const API_KEY = process.env.OPENWEATHER_API_KEY;
-
-// 1. チェックしたい都市を配列（Array）にする
 const CITIES = ['Tokyo', 'Osaka', 'Nagoya', 'Fukuoka', 'Sapporo'];
 
-async function getWeather(city) {
+// お天気データを取得する関数（結果を返すように修正）
+async function getWeatherData(city) {
   const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric&lang=ja`;
-
   try {
     const response = await axios.get(url);
-    const data = response.data;
-    const windSpeed = data.wind.speed;
-
-    console.log(`\n地点: ${chalk.cyan.bold(data.name)} / 天気: ${data.weather[0].description}`);
-    
-    // 2. 風速に応じた色付けと警告
-    if (windSpeed >= 10) {
-      // 10m/s以上は赤色で太字
-      console.log(chalk.red.bold(`  ⚠️  強風警告: ${windSpeed} m/s - 高所作業中止！`));
-    } else if (windSpeed >= 5) {
-      // 5m/s以上は黄色
-      console.log(chalk.yellow(`  ⚠️  注意: ${windSpeed} m/s - 飛散防止確認。`));
-    } else {
-      // それ以下は緑色
-      console.log(chalk.green(`  ✅  穏やか: ${windSpeed} m/s - 作業適正。`));
-    }
-
+    return {
+      name: response.data.name,
+      weather: response.data.weather[0].description,
+      temp: response.data.main.temp,
+      wind: response.data.wind.speed,
+      safety: response.data.wind.speed >= 10 ? '警告: 強風' : '安全'
+    };
   } catch (error) {
-    console.error(chalk.red(`${city}の取得に失敗しました: ${error.message}`));
+    return { name: city, error: '取得失敗' };
   }
 }
 
-// 3. 配列の中身を一つずつ実行する（非同期処理のループ）
-async function main() {
-  console.log(chalk.inverse.bold('\n --- 現場付近の風速一括チェック --- '));
-  
+// APIエンドポイントの設定
+app.get('/api/weather', async (req, res) => {
+  const results = [];
   for (const city of CITIES) {
-    await getWeather(city);
+    results.push(await getWeatherData(city));
   }
-  
-  console.log(chalk.inverse.bold('\n ------------------------------ '));
-}
+  // JSON形式でブラウザやフロントエンドに返す
+  res.json(results);
+});
 
-main();
+// 特定の都市をピンポイントで取得するエンドポイント
+app.get('/api/weather/:cityName', async (req, res) => {
+  const city = req.params.cityName; // URLの :cityName の部分を取得
+  const data = await getWeatherData(city);
+  res.json(data);
+});
+
+// サーバー起動
+app.listen(port, () => {
+  console.log(`Weather API server listening at http://localhost:${port}`);
+});

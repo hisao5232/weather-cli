@@ -1,0 +1,10 @@
+services:
+  weather-app:
+    build: .
+    container_name: weather-backend
+    ports:
+      - "3000:3000"  # 追記：VPSの3000番ポートをコンテナの3000番に繋ぐ
+    env_file:
+      - .env
+    restart: always
+    
