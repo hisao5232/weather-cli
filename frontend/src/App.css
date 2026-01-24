@@ -72,3 +72,38 @@
   font-weight: bold;
   font-size: 1.2em;
 }
+
+/* 全体の文字色を強制的に黒にするテスト用 */
+.App {
+  color: #333 !important;
+  text-align: center;
+  padding: 20px;
+}
+
+.weather-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.card {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 15px;
+  width: 180px;
+  background-color: #ffffff; /* カードの背景を白に */
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  color: #000; /* 文字色を黒に */
+}
+
+.card h2 {
+  margin: 0 0 10px 0;
+  font-size: 1.2rem;
+}
+
+.card.danger {
+  background-color: #ffeded;
+  border-color: #ff4d4d;
+}

@@ -9,8 +9,9 @@ function App() {
   const fetchWeather = async () => {
     try {
       // あなたのVPSのIPアドレスを指定
-      const response = await fetch('http://210.131.216.110:3000/api/weather');
+      const response = await fetch('https://api-weather.go-pro-world.net/api/weather');
       const data = await response.json();
+      console.log("取得したデータ:", data);
       setWeatherData(data);
       setLoading(false);
     } catch (error) {
