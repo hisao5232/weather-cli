@@ -1,47 +1,62 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import './App.css'
 
 function App() {
   const [weatherData, setWeatherData] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [lastUpdated, setLastUpdated] = useState(null);
 
-  // VPSのAPIからデータを取得する関数
-  const fetchWeather = async () => {
+  const fetchWeather = useCallback(async () => {
     try {
-      // あなたのVPSのIPアドレスを指定
       const response = await fetch('https://api-weather.go-pro-world.net/api/weather');
       const data = await response.json();
-      console.log("取得したデータ:", data);
       setWeatherData(data);
+      setLastUpdated(new Date());
       setLoading(false);
     } catch (error) {
       console.error("API取得エラー:", error);
       setLoading(false);
     }
-  };
-
-  // 画面が表示された時に一度だけ実行
-  useEffect(() => {
-    fetchWeather();
   }, []);
 
-  if (loading) return <div>データを読み込み中...</div>;
+  useEffect(() => {
+    fetchWeather();
+    const intervalId = setInterval(() => {
+      fetchWeather();
+    }, 300000); // 5分ごと
+    return () => clearInterval(intervalId);
+  }, [fetchWeather]);
+
+  if (loading) return <div className="loading">Loading Weather-CLI Data...</div>;
 
   return (
     <div className="App">
-      <h1>現場付近の風速チェック</h1>
+      <header>
+        <h1 className="title">Weather-CLI</h1>
+        {lastUpdated && (
+          <p className="last-updated">
+            Last Updated: {lastUpdated.toLocaleTimeString('ja-JP')}
+          </p>
+        )}
+      </header>
+
       <div className="weather-container">
         {weatherData.map((city, index) => (
           <div key={index} className={`card ${city.wind >= 10 ? 'danger' : ''}`}>
             <h2>{city.name}</h2>
-            <p>天気: {city.weather}</p>
-            <p>気温: {city.temp} ℃</p>
-            <p className="wind">風速: {city.wind} m/s</p>
-            <p className="status">判定: {city.safety}</p>
+            <div className="info">
+              <p>天気: {city.weather}</p>
+              <p>気温: {city.temp} ℃</p>
+              <p className="wind">風速: {city.wind} m/s</p>
+              <p className="status">判定: {city.safety}</p>
+            </div>
           </div>
         ))}
       </div>
-      <button onClick={fetchWeather}>最新の状態に更新</button>
+      
+      <div className="controls">
+        <button className="refresh-button" onClick={fetchWeather}>Manual Refresh</button>
+      </div>
     </div>
   )
 }

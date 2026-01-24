@@ -1,109 +1,67 @@
+/* 1. 全体の土台設定（背景を白に） */
 #root {
   max-width: 1280px;
   margin: 0 auto;
   padding: 2rem;
   text-align: center;
+  background-color: #ffffff; /* 背景を白 */
+  min-height: 100vh;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+/* 2. ヘッダー周り */
+header {
+  margin-bottom: 40px;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+h1 {
+  font-family: 'Courier New', Courier, monospace; /* タイトル: Weather-CLI */
+  font-size: 3rem;
+  color: #2c3e50;
+  margin-bottom: 10px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
-}
-
-.card {
-  padding: 2em;
-}
-
-.read-the-docs {
-  color: #888;
-}
-
-.weather-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  justify-content: center;
-}
-
-.card {
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  padding: 20px;
-  width: 200px;
-  background-color: #f9f9f9;
-}
-
-.card.danger {
-  border: 2px solid red;
-  background-color: #ffe6e6;
-  animation: blink 1s infinite;
-}
-
-@keyframes blink {
-  0% { opacity: 1; }
-  50% { opacity: 0.7; }
-  100% { opacity: 1; }
-}
-
-.wind {
+.last-updated {
+  font-size: 1rem;
+  color: #666;
   font-weight: bold;
-  font-size: 1.2em;
 }
 
-/* 全体の文字色を強制的に黒にするテスト用 */
-.App {
-  color: #333 !important;
-  text-align: center;
-  padding: 20px;
-}
-
+/* 3. カードのコンテナ（横並び設定） */
 .weather-container {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 25px;
   justify-content: center;
   margin-top: 20px;
 }
 
+/* 4. 通常のカード設定（薄いブルー） */
 .card {
-  border: 1px solid #ddd;
-  border-radius: 12px;
-  padding: 15px;
-  width: 180px;
-  background-color: #ffffff; /* カードの背景を白に */
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-  color: #000; /* 文字色を黒に */
+  background-color: #e3f2fd; /* 薄いブルー */
+  border: 1px solid #bbdefb;
+  border-radius: 15px;
+  padding: 20px;
+  width: 200px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  color: #333;
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
 }
 
 .card h2 {
-  margin: 0 0 10px 0;
-  font-size: 1.2rem;
+  margin: 0 0 15px 0;
+  font-size: 1.4rem;
+  color: #1976d2; /* 濃いブルー */
+  border-bottom: 2px solid #bbdefb;
+  padding-bottom: 8px;
 }
 
+/* 5. 強風時（10m/s以上）のアラート設定 */
 .card.danger {
-  background-color: #ffeded;
-  border-color: #ff4d4d;
-}
+  background-color: #ffebee; /* 薄い赤 */
+  border: 2px solid #ff4d4d;
+  animation: blink 1.5s infinite; /*
+  
