@@ -72,3 +72,29 @@
   font-weight: bold;
   font-size: 1.2em;
 }
+
+header {
+  margin-bottom: 30px;
+}
+
+h1 {
+  font-family: 'Courier New', Courier, monospace; /* CLIっぽいフォント */
+  color: #222;
+  margin-bottom: 5px;
+}
+
+.last-updated {
+  font-size: 0.9rem;
+  color: #666;
+  font-weight: bold;
+}
+
+.controls {
+  margin-top: 30px;
+}
+
+.loading {
+  text-align: center;
+  padding: 50px;
+  font-family: monospace;
+}
